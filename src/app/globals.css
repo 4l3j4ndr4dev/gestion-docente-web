@@ -1,0 +1,194 @@
+@import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Source+Sans+3:wght@300;400;600;700&display=swap');
+
+:root {
+  /* Violeta pastel */
+  --violet-50:  #F3F0FB;
+  --violet-100: #E4DDF7;
+  --violet-200: #C9BBEF;
+  --violet-400: #9E87DC;
+  --violet-600: #6D52C0;
+  --violet-800: #4A3590;
+  --violet-900: #2D1E6B;
+
+  /* Verde pastel */
+  --green-50:  #EFF7F0;
+  --green-100: #D4EDDA;
+  --green-200: #AADBB5;
+  --green-400: #6BBD83;
+  --green-600: #3D9658;
+  --green-800: #246839;
+  --green-900: #12421F;
+
+  /* Grises neutros */
+  --gray-50:  #FAFAF9;
+  --gray-100: #F2F1EE;
+  --gray-200: #E0DED8;
+  --gray-400: #9B9990;
+  --gray-700: #4A4845;
+  --gray-900: #1E1D1B;
+
+  --font-display: 'Lora', Georgia, 'Times New Roman', serif;
+  --font-body:    'Source Sans 3', 'Segoe UI', Tahoma, Verdana, sans-serif;
+  
+  /* Mapeo retrocompatible temporal */
+  --primary-color: var(--violet-600);
+  --primary-dark: var(--violet-800);
+  --secondary-color: var(--green-50);
+  --accent-color: var(--green-600);
+  --text-main: var(--gray-900);
+  --text-muted: var(--gray-700);
+  --background: var(--gray-100);
+  --transition: all 0.3s ease;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-body);
+  font-weight: 400;
+  line-height: 1.6;
+  background-color: var(--background);
+  color: var(--text-main);
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.3px;
+  color: var(--violet-900);
+  margin-bottom: 10px;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: var(--transition);
+}
+
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+/* === BOTONES === */
+.btn-primary {
+  background: var(--violet-600);
+  color: #fff;
+  border: none;
+  border-radius: 40px;
+  padding: 11px 28px;
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  transition: background 0.2s, transform 0.15s;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.btn-primary:hover {
+  background: var(--violet-800);
+  transform: translateY(-1px);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--violet-600);
+  border: 1.5px solid var(--violet-400);
+  border-radius: 40px;
+  padding: 11px 28px;
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  transition: background 0.2s;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.btn-outline:hover { 
+  background: var(--violet-50); 
+}
+
+/* === CARDS === */
+.card {
+  background: var(--gray-50);
+  border-radius: 24px;
+  border: 1px solid var(--gray-200);
+  box-shadow: 0 2px 16px rgba(109, 82, 192, 0.08);
+  position: relative;
+  overflow: hidden;
+  transition: box-shadow 0.25s, transform 0.2s;
+  padding: 2.5rem 2rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.card.card-violet::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  background: var(--violet-400); 
+  border-radius: 24px 24px 0 0;
+}
+
+.card.card-green::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  background: var(--green-400); 
+  border-radius: 24px 24px 0 0;
+}
+
+.card:hover {
+  box-shadow: 0 8px 32px rgba(109, 82, 192, 0.14);
+  transform: translateY(-3px);
+  border-color: var(--violet-200);
+}
+
+/* === JERARQUÍA DE SECCIONES === */
+.section-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--violet-600);
+  margin-bottom: 10px;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(24px, 3vw, 34px);
+  color: var(--violet-900);
+  margin-bottom: 10px;
+}
+
+.section-subtitle {
+  font-size: 16px;
+  color: var(--gray-700);
+  font-weight: 300;
+  margin-bottom: 2rem;
+  line-height: 1.6;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
